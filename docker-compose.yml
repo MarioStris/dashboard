@@ -1,0 +1,16 @@
+services:
+  dashboard:
+    build: .
+    container_name: agent-hub-dashboard
+    ports:
+      - "3001:3001"
+    volumes:
+      # Mount the company-agent-team root so the server can watch files and logs
+      - ../../:/data:ro
+      # Logs need read-write for feedback
+      - ../../logs:/data/logs
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - PROJECT_ROOT=/data
+    restart: unless-stopped

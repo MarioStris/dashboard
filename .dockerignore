@@ -1,0 +1,12 @@
+node_modules
+dist
+.claude
+.git
+logs
+*.local
+.env
+nul
+.npmrc
+*.tgz
+.DS_Store
+Thumbs.db
